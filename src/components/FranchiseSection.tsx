@@ -69,7 +69,7 @@ export default function FranchiseSection() {
         <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_60px,rgba(234,179,8,0.02)_60px,rgba(234,179,8,0.02)_61px)]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-8 xl:px-10">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left — copy */}
           <div>

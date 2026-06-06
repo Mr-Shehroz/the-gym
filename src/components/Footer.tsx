@@ -13,7 +13,7 @@ export default function Footer() {
       {/* Top strip */}
       <div className="h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent opacity-60" />
 
-      <div className="max-w-7xl mx-auto px-6 py-14">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-8 xl:px-10 py-14">
         <div className="grid md:grid-cols-3 gap-10 items-start">
           {/* Brand */}
           <div>

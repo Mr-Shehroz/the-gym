@@ -1,159 +1,78 @@
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-      {/* Background image overlay — replace src with your actual gym image */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/gym-hero.jpg"
-          alt="The Gym"
-          className="w-full h-full object-cover opacity-40"
-        />
-        {/* Dark gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black" />
-        {/* Diagonal stripe accent */}
-        <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_40px,rgba(234,179,8,0.03)_40px,rgba(234,179,8,0.03)_41px)]" />
-      </div>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#080808]">
+      {/* BG image — swap with your local /public/images/gym-hero.jpg */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80')",
+          filter: "brightness(0.35)",
+        }}
+      />
+      {/* Gradient fade */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/30 via-[#080808]/10 to-[#080808]" />
+      {/* Grid texture */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(232,185,79,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(232,185,79,0.04) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
 
-      {/* Center content */}
-      <div className="relative z-10 flex flex-col items-center text-center px-6">
-        {/* Triangle logo mark */}
-        <div className="mb-8 relative">
-          <div
-            className="w-48 h-48 md:w-64 md:h-64 flex items-center justify-center relative"
-            style={{
-              clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
-              background:
-                "linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%)",
-              border: "none",
-            }}
-          >
-            {/* Triangle border via outline triangle */}
-          </div>
-          {/* Overlay triangle with border effect */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <svg
-              viewBox="0 0 200 200"
-              className="w-48 h-48 md:w-64 md:h-64"
-              fill="none"
-            >
-              <polygon
-                points="100,8 4,192 196,192"
-                fill="#111"
-                stroke="#EAB308"
-                strokeWidth="3"
-              />
-              {/* Inner ring */}
-              <polygon
-                points="100,22 14,186 186,186"
-                fill="none"
-                stroke="#EAB308"
-                strokeWidth="1"
-                opacity="0.4"
-              />
-              {/* TG monogram */}
-              <text
-                x="100"
-                y="148"
-                textAnchor="middle"
-                fill="#EAB308"
-                fontSize="42"
-                fontWeight="900"
-                fontFamily="Impact, Arial Black, sans-serif"
-                letterSpacing="2"
-              >
-                TG
-              </text>
-              {/* 1985 */}
-              <text
-                x="100"
-                y="168"
-                textAnchor="middle"
-                fill="#EAB308"
-                fontSize="12"
-                fontWeight="700"
-                fontFamily="Arial, sans-serif"
-                letterSpacing="4"
-              >
-                1985
-              </text>
-              {/* BODY BUILDING arc text - simplified */}
-              <text
-                x="100"
-                y="108"
-                textAnchor="middle"
-                fill="#EAB308"
-                fontSize="9"
-                fontWeight="700"
-                fontFamily="Arial, sans-serif"
-                letterSpacing="3"
-              >
-                BODY BUILDING
-              </text>
-            </svg>
-          </div>
+      {/* Content */}
+      <div className="relative z-10 text-center px-6">
+        {/* Eyebrow */}
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="w-10 h-px bg-yellow-500" />
+          <span className="text-yellow-500 text-[11px] font-bold tracking-[5px] uppercase">
+            Est. 1985 · Culture Driven · Freedom of Choice
+          </span>
+          <div className="w-10 h-px bg-yellow-500" />
         </div>
 
-        {/* THE GYM wordmark */}
-        <h1 className="text-7xl md:text-9xl lg:text-[10rem] font-black text-white tracking-tighter leading-none uppercase">
-          THE{" "}
-          <span className="text-yellow-500 [text-shadow:0_0_40px_rgba(234,179,8,0.5)]">
+        {/* Title */}
+        <h1
+          className="text-[clamp(80px,14vw,160px)] leading-[0.9] text-white"
+          style={{ fontFamily: "'Bebas Neue', sans-serif", textShadow: "0 0 80px rgba(232,185,79,0.2)" }}
+        >
+          THE
+          <br />
+          <span className="text-yellow-500" style={{ textShadow: "0 0 60px rgba(232,185,79,0.4)" }}>
             GYM
           </span>
         </h1>
 
-        {/* Est line */}
-        <div className="mt-4 flex items-center gap-4">
-          <div className="w-16 h-px bg-yellow-500" />
-          <span className="text-yellow-500 text-sm font-bold tracking-[0.4em] uppercase">
-            Est. 1985
-          </span>
-          <div className="w-16 h-px bg-yellow-500" />
-        </div>
-
-        {/* Tagline */}
-        <p className="mt-8 text-gray-300 text-base md:text-lg font-light tracking-widest uppercase max-w-md">
-          Culture Driven · Freedom of Choice
+        <p className="mt-5 text-[#aaa] text-[clamp(13px,2vw,17px)] tracking-[6px] uppercase font-normal">
+          No Fluff. No Nonsense. Just Iron.
         </p>
 
-        {/* CTAs */}
-        <div className="mt-10 flex flex-col sm:flex-row gap-4">
+        {/* Buttons */}
+        <div className="mt-9 flex gap-4 justify-center flex-wrap">
           <a
             href="#about"
-            className="bg-yellow-500 hover:bg-yellow-400 text-black font-black text-sm tracking-widest uppercase px-10 py-4 transition-all duration-200 hover:scale-105 active:scale-95"
+            className="bg-yellow-500 hover:bg-yellow-400 text-black text-lg tracking-[3px] uppercase px-10 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(232,185,79,0.4)]"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
-            DISCOVER MORE
+            Discover More
           </a>
           <a
             href="#franchise"
-            className="border-2 border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black font-black text-sm tracking-widest uppercase px-10 py-4 transition-all duration-200 hover:scale-105 active:scale-95"
+            className="border-2 border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black text-lg tracking-[3px] uppercase px-10 py-3.5 transition-all duration-200 hover:-translate-y-0.5"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
-            OPEN A GYM
+            Open A Gym
           </a>
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll hint */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-        <span className="text-yellow-500/60 text-xs tracking-widest uppercase">
-          Scroll
-        </span>
-        <svg
-          className="w-4 h-4 text-yellow-500/60"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
+        <span className="text-yellow-500/50 text-[9px] tracking-[4px] uppercase">Scroll</span>
+        <div className="w-5 h-5 border-r-2 border-b-2 border-yellow-500/50 rotate-45" />
       </div>
-
-      {/* Bottom edge cut */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black to-transparent" />
     </section>
   );
 }

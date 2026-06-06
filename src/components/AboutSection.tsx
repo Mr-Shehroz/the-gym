@@ -1,103 +1,91 @@
 export default function AboutSection() {
   return (
-    <section id="about" className="bg-black py-24 md:py-32 relative overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute top-0 left-0 w-1/2 h-full bg-[repeating-linear-gradient(135deg,transparent,transparent_60px,rgba(234,179,8,0.02)_60px,rgba(234,179,8,0.02)_61px)] pointer-events-none" />
+    <section id="about" className="bg-[#080808] py-24 md:py-32">
+      <div className="max-w-[1440px] px-6 px-5 md:px-8 xl:px-10 mx-auto grid lg:grid-cols-2 gap-20 items-center">
 
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-        {/* Left — text */}
+        {/* Left — copy */}
         <div>
-          {/* Label */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-px bg-yellow-500" />
-            <span className="text-yellow-500 text-xs font-bold tracking-[0.3em] uppercase">
-              Est. 1985
-            </span>
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-10 h-px bg-yellow-500" />
+            <span className="text-yellow-500 text-[11px] font-bold tracking-[4px] uppercase">Est. 1985</span>
           </div>
 
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight uppercase">
-            A cut the fat{" "}
-            <span className="text-yellow-500 [text-shadow:0_0_30px_rgba(234,179,8,0.3)]">
-              NO FLUFF
-            </span>
-            ,{" "}
-            <span className="italic text-gray-300">culture driven</span>{" "}
-            concept.
+          <h2
+            className="text-[clamp(40px,5vw,68px)] leading-[1] text-white mb-6"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
+            A Cut The Fat<br />
+            <span className="italic text-yellow-500">NO FLUFF</span><br />
+            Culture Driven<br />
+            Concept.
           </h2>
 
-          <div className="mt-8 space-y-4 text-gray-400 text-base leading-relaxed">
-            <p>
-              THE GYM is among the fastest-growing fitness brands in the United
-              States! Currently, THE GYM has nine locations. Our foundation is
-              focused on three basic principles:{" "}
-              <span className="text-yellow-500 font-semibold">
-                Mental Health, Physical Health
-              </span>
-              , and the idea that everyone has{" "}
-              <span className="text-yellow-500 font-semibold">
-                Freedom of Choice
-              </span>
-              .
-            </p>
-            <p>
-              We believe and advocate these principles to improve the lives of
-              the people we serve. We have stood with these principals since day{" "}
-              <span className="text-white font-bold">ONE</span>.
-            </p>
-            <p>
-              At THE GYM, we believe the best way to achieve mental and physical
-              health is through the freedom of choice and a gym culture that is
-              driven by{" "}
-              <span className="text-yellow-500 font-black uppercase">YOU!</span>
-            </p>
-          </div>
+          <p className="text-[#888] text-[15px] leading-[1.8] mb-4">
+            THE GYM is among the fastest-growing fitness brands in the United States.
+            Currently, THE GYM has <strong className="text-white">nine locations</strong>. Our
+            foundation is focused on three basic principles:{" "}
+            <strong className="text-yellow-500">Mental Health, Physical Health</strong>, and the
+            idea that everyone has{" "}
+            <strong className="text-yellow-500">Freedom of Choice</strong>.
+          </p>
+          <p className="text-[#888] text-[15px] leading-[1.8] mb-8">
+            At THE GYM, we believe the best way to achieve mental and physical health is
+            through the freedom of choice and a gym culture driven by{" "}
+            <strong className="text-yellow-500">YOU!</strong>
+          </p>
 
-          {/* Three pillars */}
-          <div className="mt-10 grid grid-cols-3 gap-4">
-            {["Mental Health", "Physical Health", "Freedom of Choice"].map(
-              (pillar) => (
-                <div
-                  key={pillar}
-                  className="border border-yellow-500/30 p-3 text-center group hover:border-yellow-500 hover:bg-yellow-500/5 transition-all duration-300"
-                >
-                  <span className="text-yellow-500 text-xs font-bold tracking-wide uppercase leading-tight block group-hover:text-yellow-400">
-                    {pillar}
-                  </span>
-                </div>
-              )
-            )}
+          {/* Pillars */}
+          <div className="grid grid-cols-3 gap-3">
+            {["Mental\nHealth", "Physical\nHealth", "Freedom\nof Choice"].map((p) => (
+              <div
+                key={p}
+                className="border border-yellow-500/25 p-3.5 text-center cursor-default group hover:border-yellow-500 hover:bg-yellow-500/5 transition-all duration-300"
+              >
+                <span className="text-yellow-500 text-[11px] font-bold tracking-[2px] uppercase leading-tight whitespace-pre-line group-hover:text-yellow-400 transition-colors">
+                  {p}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Right — image collage */}
-        <div className="relative">
+        {/* Right — image */}
+        <div className="relative pt-5 pr-5">
           {/* Main image */}
-          <div className="relative overflow-hidden">
-            <img
-              src="/images/gym-interior.jpg"
-              alt="The Gym Interior"
-              className="w-full h-80 lg:h-96 object-cover brightness-75"
-            />
-            {/* Yellow corner accent */}
-            <div className="absolute top-0 left-0 w-12 h-12 border-t-4 border-l-4 border-yellow-500" />
-            <div className="absolute bottom-0 right-0 w-12 h-12 border-b-4 border-r-4 border-yellow-500" />
-          </div>
+          <img
+            src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900&q=80"
+            alt="The Gym interior"
+            className="w-full h-[500px] object-cover"
+            style={{ filter: "brightness(0.65)" }}
+          />
+          {/* Corner accents */}
+          <div className="absolute top-8 left-0 w-6 h-6 border-t-2 border-l-2 border-yellow-500" />
+          <div className="absolute bottom-0 right-5 w-6 h-6 border-b-2 border-r-2 border-yellow-500" />
 
-          {/* Stat cards floating */}
-          <div className="absolute -bottom-6 -left-6 bg-yellow-500 p-5 shadow-2xl">
-            <p className="text-black font-black text-4xl leading-none">9+</p>
-            <p className="text-black font-bold text-xs tracking-widest uppercase mt-1">
+          {/* Floating stat — bottom left */}
+          <div className="absolute -bottom-5 -left-5 bg-yellow-500 px-5 py-4">
+            <div
+              className="text-black leading-none text-5xl"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            >
+              9+
+            </div>
+            <div className="text-black text-[10px] font-bold tracking-[3px] uppercase mt-1">
               Locations
-            </p>
+            </div>
           </div>
 
-          <div className="absolute -top-6 -right-6 bg-black border border-yellow-500/40 p-5 shadow-2xl">
-            <p className="text-yellow-500 font-black text-4xl leading-none">
+          {/* Floating stat — top right */}
+          <div className="absolute -top-5 right-0 bg-[#1a1a1a] border border-yellow-500/30 px-5 py-4">
+            <div
+              className="text-yellow-500 leading-none text-5xl"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            >
               40+
-            </p>
-            <p className="text-gray-400 font-bold text-xs tracking-widest uppercase mt-1">
+            </div>
+            <div className="text-[#888] text-[10px] font-bold tracking-[3px] uppercase mt-1">
               Years Strong
-            </p>
+            </div>
           </div>
         </div>
       </div>
