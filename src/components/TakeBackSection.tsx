@@ -1,154 +1,82 @@
+// components/TakeBackSection.tsx
 "use client";
-import { useState, useEffect } from "react";
-
-type Slide = { step: string; title: string; desc: string; image: string };
-
-const slides: Slide[] = [
-  {
-    step: "Step 01",
-    title: "The 1st Step",
-    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80",
-    desc: "Get off the couch and come visit a TG to see what all the Hype is about. You won't be let down — GUARANTEED!",
-  },
-  {
-    step: "Step 02",
-    title: "The Market",
-    image: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&q=80",
-    desc: "Our Model is so unique. Every community deserves a TG. The world is your playground!",
-  },
-  {
-    step: "Step 03",
-    title: "The Empire",
-    image: "https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=800&q=80",
-    desc: "In Business for yourself but not by yourself. 40+ years in the making — we have the sauce that will make you the staple of your community!",
-  },
-  {
-    step: "Step 04",
-    title: "The Culture",
-    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80",
-    desc: "40 years of culture, community, and iron. This isn't just a gym — it's a movement that changes lives daily.",
-  },
-  {
-    step: "Step 05",
-    title: "The Win",
-    image: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=80",
-    desc: "We know what it takes to WIN! Join the fastest-growing fitness brand in the United States and build something legendary.",
-  },
-];
-
-const VISIBLE = 3;
+import { motion } from "framer-motion";
 
 export default function TakeBackSection() {
-  const [current, setCurrent] = useState(0);
-  const maxIndex = slides.length - VISIBLE;
-
-  function goTo(n: number) {
-    setCurrent(Math.max(0, Math.min(n, maxIndex)));
-  }
-
-  // Auto-slide every 4 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev >= maxIndex ? 0 : prev + 1));
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [maxIndex]);
+  const steps = [
+    {
+      title: "The 1st Step",
+      image:
+        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80",
+      description:
+        "Get off the couch and come visit a TG to see what all the Hype is about! It is something you truly need to experience. You won't be let down GUARANTEED!",
+    },
+    {
+      title: "The Market",
+      image:
+        "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=80",
+      description:
+        "Our Model is so unique. Every community deserves a TG. The world is your playground!",
+    },
+    {
+      title: "The Empire",
+      image:
+        "https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=80",
+      description:
+        "In Business for yourself but not by yourself. Over 40 years in the making, we have the sauce that will make you and your business the staple of influence within your community!",
+    },
+  ];
 
   return (
-    <section id="take-back" className="bg-[#111] py-24 md:py-32">
-      {/* Header */}
-      <div className="text-center mb-12 px-6">
-        <div className="flex items-center justify-center gap-3 mb-3">
-          <div className="w-10 h-px bg-yellow-500" />
-          <span className="text-yellow-500 text-[11px] font-bold tracking-[4px] uppercase">The Opportunity</span>
-          <div className="w-10 h-px bg-yellow-500" />
-        </div>
-        <h2
-          className="text-[clamp(36px,6vw,72px)] text-white"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-        >
-          Take Back The{" "}
-          <span className="text-yellow-500">Industry</span>
-        </h2>
-      </div>
+    <section className="py-24 bg-white relative overflow-hidden">
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-0 w-64 h-64 bg-orange-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 -translate-x-1/2 -translate-y-1/2" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 translate-x-1/2 translate-y-1/2" />
 
-      {/* Slider viewport */}
-      <div className="overflow-hidden">
-        <div
-          className="flex transition-transform duration-500"
-          style={{
-            transform: `translateX(-${(100 / VISIBLE) * current}%)`,
-            transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
-          }}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
         >
-          {slides.map((slide) => (
-            <div
-              key={slide.step}
-              className="min-w-[33.333%] px-3 flex-shrink-0"
+          <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-4">
+            Take back the <span className="text-orange-500">industry</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {steps.map((step, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.2 }}
+              className="group"
             >
-              <div className="relative overflow-hidden group bg-[#1a1a1a]">
+              <div className="relative overflow-hidden rounded-3xl shadow-xl mb-6">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
                 <img
-                  src={slide.image}
-                  alt={slide.title}
-                  className="w-full h-80 object-cover transition-all duration-700 group-hover:scale-105"
-                  style={{ filter: "brightness(0.55)" }}
+                  src={step.image}
+                  alt={step.title}
+                  className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                {/* Step badge */}
-                <div
-                  className="absolute top-5 left-5 bg-yellow-500 px-3.5 py-1 text-black text-sm tracking-[3px] uppercase"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                >
-                  {slide.step}
-                </div>
-                {/* Content overlay */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/90 to-transparent">
-                  <span
-                    className="block text-white text-[28px] tracking-[2px] uppercase leading-tight"
-                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                  >
-                    {slide.title}
+                <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
+                  <span className="inline-block bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-1 rounded-full text-sm font-bold mb-3">
+                    STEP 0{index + 1}
                   </span>
-                  <p className="text-[#aaa] text-[13px] leading-relaxed mt-1.5">
-                    {slide.desc}
-                  </p>
                 </div>
               </div>
-            </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-3 text-center">
+                {step.title}
+              </h3>
+              <p className="text-slate-600 text-center leading-relaxed">
+                {step.description}
+              </p>
+            </motion.div>
           ))}
         </div>
-      </div>
-
-      {/* Controls */}
-      <div className="flex items-center justify-center gap-5 mt-9 px-6">
-        <button
-          onClick={() => goTo(current - 1)}
-          className="w-12 h-12 border border-yellow-500/40 bg-transparent text-yellow-500 text-xl flex items-center justify-center transition-all duration-200 hover:bg-yellow-500 hover:text-black hover:border-yellow-500"
-          aria-label="Previous slide"
-        >
-          ←
-        </button>
-
-        {/* Dots */}
-        <div className="flex gap-2">
-          {Array.from({ length: maxIndex + 1 }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              className={`h-[3px] transition-all duration-300 ${
-                i === current ? "bg-yellow-500 w-10" : "bg-white/15 w-6"
-              }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
-        </div>
-
-        <button
-          onClick={() => goTo(current + 1)}
-          className="w-12 h-12 border border-yellow-500/40 bg-transparent text-yellow-500 text-xl flex items-center justify-center transition-all duration-200 hover:bg-yellow-500 hover:text-black hover:border-yellow-500"
-          aria-label="Next slide"
-        >
-          →
-        </button>
       </div>
     </section>
   );

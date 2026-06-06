@@ -1,3 +1,6 @@
+// components/MarqueeBanner.tsx
+"use client";
+
 const items = [
   "Mental Health",
   "Physical Health",
@@ -9,36 +12,27 @@ const items = [
   "Win Big",
 ];
 
-// Duplicate for seamless loop
-const allItems = [...items, ...items];
-
 export default function MarqueeBanner() {
   return (
-    <div className="bg-yellow-500 py-3.5 overflow-hidden relative z-10">
-      <div
-        className="flex whitespace-nowrap"
-        style={{
-          animation: "marquee 20s linear infinite",
-        }}
-      >
-        {allItems.map((item, i) => (
+    <div className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 py-4 overflow-hidden">
+      <div className="flex animate-marquee whitespace-nowrap">
+        {[...items, ...items, ...items].map((item, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-3.5 px-10 text-black text-lg tracking-[4px] uppercase"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            className="mx-8 text-white font-bold text-lg tracking-wider flex items-center gap-3"
           >
-            <span className="w-1.5 h-1.5 bg-black rounded-full flex-shrink-0" />
-            {item}
+            <span className="w-2 h-2 bg-white rounded-full" />
+            {item.toUpperCase()}
           </span>
         ))}
       </div>
-
-      {/* Add this to your globals.css or tailwind config: */}
-      {/* @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } } */}
       <style>{`
         @keyframes marquee {
-          from { transform: translateX(0); }
-          to   { transform: translateX(-50%); }
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-33.333%); }
+        }
+        .animate-marquee {
+          animation: marquee 20s linear infinite;
         }
       `}</style>
     </div>
